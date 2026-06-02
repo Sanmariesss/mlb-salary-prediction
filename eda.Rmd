@@ -1,0 +1,131 @@
+---
+title: "eda"
+author: "sultans of swing"
+date: "2025-04-05"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+
+#start 
+#Loading the dataset 
+```{r}
+setwd("/Users/sabinanurseitova/Desktop/dataanalysis")
+hitters <- read.csv("Hitters.csv", stringsAsFactors = TRUE)
+head(hitters)
+```
+
+#Understanding the dataset structure 
+```{r}
+str(hitters)
+```
+
+#Checking for the missing values
+```{r}
+sum(is.na(hitters))
+colSums(is.na(hitters))
+summary(hitters)
+```
+#Data cleaning 
+#filling missing with median values to avoid bias from extreme values 
+```{r}
+hitters$Salary[is.na(hitters$Salary)] <- median(hitters$Salary, na.rm = TRUE)
+```
+
+#converting categorical values into factors
+```{r}
+hitters$League <- as.factor(hitters$League)
+hitters$Division <- as.factor(hitters$Division)
+hitters$NewLeague <- as.factor(hitters$NewLeague)
+```
+
+#removing duplicates 
+```{r}
+hitters <- hitters[!duplicated(hitters), ]
+```
+#distribution of the salary visualization 
+```{r}
+hist(hitters$Salary, main="Histogram of Salary", col = "lightblue", breaks = 30, probability = TRUE)
+lines(density(hitters$Salary, na.rm = TRUE), col="red", lwd=2)
+```
+#Saving cleaned data for later use in the project
+```{r}
+# Save cleaned data for later use
+write.csv(hitters, "Hitters_cleaned.csv", row.names = FALSE)
+```
+#Data Visualizations
+#Boxplot of Salary 
+```{r}
+boxplot(hitters$Salary, main="Boxplot of Salary", col="pink", horizontal = TRUE)
+
+```
+#Hits vs Salary scatter plot
+```{r}
+plot(hitters$Hits, hitters$Salary, main = "Hits vs Salary", xlab = "Hits", ylab = "Salary", col="blue", pch=16)
+
+```
+#RBI vs Salary 
+```{r}
+plot(hitters$RBI, hitters$Salary, main="RBI vs Salary", xlab="RBI", ylab="Salary", col="darkgreen", pch=16)
+```
+#Runs vs Salary
+```{r}
+plot(hitters$Runs, hitters$Salary, main="Runs vs Salary", xlab="Runs", ylab="Salary", col="purple", pch=16)
+```
+#Boxplot: Salary by League
+```{r}
+boxplot(Salary~League, data = hitters, main="Salary by League", col=c("red", "blue"))
+
+```
+#Grouped Summary Statistics
+```{r}
+# Mean Salary by League
+aggregate(Salary ~ League, data=hitters, FUN=mean)
+
+# Mean Salary by Division
+aggregate(Salary ~ Division, data=hitters, FUN=mean)
+
+# Mean Salary by NewLeague
+aggregate(Salary ~ NewLeague, data=hitters, FUN=mean)
+
+```
+
+#Correlation heatmap
+```{r}
+install.packages("corrplot") # only run once
+library(corrplot)
+cor_matrix <- cor(hitters[, sapply(hitters, is.numeric)], use = "complete.obs")
+corrplot(cor_matrix, method = "color", addCoef.col = "black", tl.col = "black", tl.cex = 0.8, number.cex = 0.4, tl.srt = 90)
+
+```
+#Final structure check 
+```{r}
+str(hitters)
+sum(is.na(hitters))
+
+```
+
+
