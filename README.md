@@ -1,7 +1,7 @@
 # MLB Player Salary Prediction — Hitters Dataset
 
 **Course:** Data Analysis for Business — Luiss Guido Carli (2024/25)
-**Team:** Sabina Nurseitova, [teammates]
+**Team:** Sabina Nurseitova, Ceyla Kaya, Assima Amangeldina, Ziyi Dong
 **Type:** Classification | Multinomial Logistic Regression | Team Project
 
 ---
